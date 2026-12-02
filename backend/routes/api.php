@@ -22,4 +22,13 @@ Route::middleware(['auth:sanctum', 'throttle:60,1'])
             ->whereNumber('id');
         Route::delete('/personas/{id}', [PersonaController::class, 'destroy'])
             ->whereNumber('id');
+        // Dentro del grupo protegido existente:
+        Route::get(
+            '/personas/papelera',
+            [PersonaController::class, 'papelera']
+        );
+        Route::post(
+            '/personas/{id}/restaurar',
+            [PersonaController::class, 'restaurar']
+        )->whereNumber('id');
     });
