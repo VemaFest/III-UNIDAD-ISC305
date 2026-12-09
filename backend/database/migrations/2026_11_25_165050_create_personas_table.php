@@ -21,4 +21,8 @@ return new class extends Migration {
     {
         Schema::dropIfExists('personas');
     }
+    public function telefonos()
+    {
+        return $this->hasMany(Telefono::class, 'persona_id');
+    }
 };
